@@ -1,0 +1,19 @@
+==========================================================================
+LAPORAN HASIL WEB SCRAPING & PENGECEKAN STATUS UPLOAD BERITA MADIUN
+==========================================================================
+Waktu proses                         : 2026-11-20 13:09:28
+Sumber data pembanding (referensi)   : (tidak ada / mode baru)
+--------------------------------------------------------------------------
+Total data ditemukan (scraping)      : 25 (mentah: 25)
+Jumlah data TRUE                     : 1 (cocok scraping: 0, data lama dipertahankan: 1)
+Jumlah data FALSE                    : 24 (data baru belum diupload)
+Jumlah data yang kategorinya diperbarui : 0
+--------------------------------------------------------------------------
+Data lama awal (tidak dihapus)       : 0
+Total baris pada file output akhir   : 25
+File output CSV                      : D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\berita_madiun_20261120_130916.csv
+File output Excel                    : D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\berita_madiun_20261120_130916.xlsx
+--------------------------------------------------------------------------
+REKAP BERKELANJUTAN PER BULAN (YYYY-MM):
+  - 2026-11        : total   25  (TRUE:    1, FALSE:   24)
+==========================================================================

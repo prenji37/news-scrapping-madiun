@@ -1,0 +1,12 @@
+# Dependensi wajib (sudah ringan, memanfaatkan Python stdlib + openpyxl)
+openpyxl>=3.1.0
+
+# Dependensi opsional — aktifkan sesuai sumber data September 2024 yang dipakai:
+# 1) Untuk Google Sheets privat (akses baca & tulis via Service Account):
+# gspread>=6.0.0
+# google-auth>=2.29.0
+
+# 2) Untuk database MySQL / PostgreSQL (SQLite sudah bawaan Python tanpa install tambahan):
+# sqlalchemy>=2.0.0
+# pymysql>=1.1.0          # jika memakai MySQL / MariaDB
+# psycopg2-binary>=2.9.9  # jika memakai PostgreSQL

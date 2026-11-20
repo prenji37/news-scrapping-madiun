@@ -1,0 +1,52 @@
+==========================================================================
+LAPORAN HASIL WEB SCRAPING & PENGECEKAN STATUS UPLOAD BERITA MADIUN
+==========================================================================
+Waktu proses                         : 2026-11-20 10:12:22
+Sumber data pembanding (referensi)   : data/contoh_data_september_2024.xlsx
+--------------------------------------------------------------------------
+Total data ditemukan (scraping)      : 25 (mentah: 25)
+Jumlah data TRUE                     : 10 (cocok scraping: 4, data lama dipertahankan: 6)
+Jumlah data FALSE                    : 21 (data baru belum diupload)
+Jumlah data yang kategorinya diperbarui : 7
+--------------------------------------------------------------------------
+Data lama awal (tidak dihapus)       : 10
+Total baris pada file output akhir   : 31
+File output CSV                      : D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\hasil_uji_september_2024.csv
+File output Excel                    : D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\hasil_uji_september_2024.xlsx
+--------------------------------------------------------------------------
+RINCIAN DATA YANG KATEGORINYA DIPERBARUI:
+  1. Perhutani Serahkan Dana Sharing Produksi Kayu kepada Sejumlah LMDH di Madiun
+     Lama : [Kehutanan] / [Hutan]
+     Baru : [Pertanian, Kehutanan, dan Perikanan] / [Kehutanan dan Penebangan Kayu]
+     Ket. : Kategori lama 'Kehutanan' tidak termasuk 17 klasifikasi resmi; diperbaiki berdasarkan isi berita (skor=106.5).
+  2. KPU Kota Madiun tetapkan 154.712 pemilih masuk DPT Pilkada 2024
+     Lama : [Pemerintahan] / [(kosong)]
+     Baru : [Administrasi Pemerintahan] / [Pemerintahan Umum dan Kebijakan Publik]
+     Ket. : Kategori lama 'Pemerintahan' tidak termasuk 17 klasifikasi resmi; diperbaiki berdasarkan isi berita (skor=79.5).
+  3. 5 Orang Jadi Tersangka Korupsi Proyek Talud Rp 121 Juta di Madiun
+     Lama : [Konstruksi] / [Konstruksi Jalan, Jembatan, dan Infrastruktur]
+     Baru : [Administrasi Pemerintahan] / [Pertahanan, Keamanan, dan Ketertiban]
+     Ket. : Kategori lama 'Konstruksi' (skor=0.0) tidak sesuai konten berita; diperbaiki ke 'Administrasi Pemerintahan' / 'Pertahanan, Keamanan, dan Ketertiban' (skor=92.2).
+  4. Festival Manco Madiun 2024 Sukses Digelar, Perayaan Budaya dan Peluncuran Pasar UMKM Kreatif
+     Lama : [Pariwisata] / [Budaya]
+     Baru : [Jasa Lainnya] / [Kesenian, Hiburan, dan Rekreasi]
+     Ket. : Kategori lama 'Pariwisata' tidak termasuk 17 klasifikasi resmi; diperbaiki berdasarkan isi berita (skor=79.5).
+  5. PT INKA Madiun Kirim Rangkaian Kereta Produksi Baru untuk Peremajaan Armada Nasional
+     Lama : [Pertanian, Kehutanan, dan Perikanan] / [Tanaman Pangan]
+     Baru : [Industri Pengolahan] / [Industri Alat Angkutan]
+     Ket. : Kategori lama 'Pertanian, Kehutanan, dan Perikanan' (skor=0.0) tidak sesuai konten berita; diperbaiki ke 'Industri Pengolahan' / 'Industri Alat Angkutan' (skor=90.0).
+  6. RSUD dr Soedono Madiun Luncurkan Layanan Kesehatan Terpadu Penanganan Stunting
+     Lama : [Jasa Kesehatan dan Kegiatan Sosial] / [(kosong)]
+     Baru : [Jasa Kesehatan dan Kegiatan Sosial] / [Jasa Kesehatan]
+     Ket. : Sub-kategori lama '(kosong)' tidak sesuai untuk 'Jasa Kesehatan dan Kegiatan Sosial'; diperbaiki menjadi 'Jasa Kesehatan'.
+  7. PDAM Tirta Taman Sari Madiun Tingkatkan Distribusi Air Bersih dan Pengelolaan Bank Sampah
+     Lama : [Jasa Keuangan dan Asuransi] / [Jasa Perantara Keuangan (Perbankan)]
+     Baru : [Pengadaan Air, Pengelolaan Sampah, Limbah, dan Daur Ulang] / [Pengadaan Air]
+     Ket. : Kategori lama 'Jasa Keuangan dan Asuransi' (skor=0.0) tidak sesuai konten berita; diperbaiki ke 'Pengadaan Air, Pengelolaan Sampah, Limbah, dan Daur Ulang' / 'Pengadaan Air' (skor=164.2).
+--------------------------------------------------------------------------
+CONTOH PENCOCOKAN DATA TRUE DARI SCRAPING (4 cocok):
+  1. [judul+sumber+tanggal] Festival Manco Madiun 2024 Sukses Digelar, Perayaan Budaya dan Peluncuran Pasar UMKM Kreatif
+  2. [judul+sumber+tanggal] Perhutani Serahkan Dana Sharing Produksi Kayu kepada Sejumlah LMDH di Madiun
+  3. [judul+sumber+tanggal] KPU Kota Madiun tetapkan 154.712 pemilih masuk DPT Pilkada 2024
+  4. [judul+sumber+tanggal] 5 Orang Jadi Tersangka Korupsi Proyek Talud Rp 121 Juta di Madiun
+==========================================================================

@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-11-20T10:12:22",
+  "reference_source": "data/contoh_data_september_2024.xlsx",
+  "output_files": {
+    "csv": "D:\\PROJECT MAGANGHUB\\web scrapping berita Madiun\\output\\hasil_uji_september_2024.csv",
+    "excel": "D:\\PROJECT MAGANGHUB\\web scrapping berita Madiun\\output\\hasil_uji_september_2024.xlsx",
+    "report_txt": "D:\\PROJECT MAGANGHUB\\web scrapping berita Madiun\\output\\hasil_uji_september_2024_laporan.txt"
+  },
+  "ringkasan": {
+    "total_data_ditemukan": 25,
+    "jumlah_data_TRUE": 10,
+    "jumlah_data_FALSE": 21,
+    "jumlah_data_yang_kategorinya_diperbarui": 7
+  },
+  "statistik_detail": {
+    "total_data_ditemukan": 25,
+    "total_scraping_mentah": 25,
+    "jumlah_data_lama_awal": 10,
+    "jumlah_cocok_scraping_true": 4,
+    "jumlah_lama_dipertahankan_true": 6,
+    "jumlah_data_true": 10,
+    "jumlah_data_false": 21,
+    "jumlah_kategori_diperbarui": 7,
+    "total_baris_output": 31,
+    "distribusi_kategori": {
+      "Pertanian, Kehutanan, dan Perikanan": 4,
+      "Administrasi Pemerintahan": 13,
+      "Jasa Lainnya": 1,
+      "Industri Pengolahan": 1,
+      "Transportasi dan Pergudangan": 1,
+      "Jasa Kesehatan dan Kegiatan Sosial": 3,
+      "Perdagangan Besar dan Eceran": 1,
+      "Pengadaan Air, Pengelolaan Sampah, Limbah, dan Daur Ulang": 2,
+      "Pengadaan Listrik dan Gas": 1,
+      "Akomodasi dan Makan Minum": 2,
+      "Jasa Pendidikan": 2
+    }
+  },
+  "perubahan_kategori": [
+    {
+      "judul": "Perhutani Serahkan Dana Sharing Produksi Kayu kepada Sejumlah LMDH di Madiun",
+      "link": "https://www.perhutani.co.id/perhutani-serahkan-dana-sharing-produksi-kayu-lmdh-madiun-2024",
+      "kategori_lama": "Kehutanan",
+      "sub_kategori_lama": "Hutan",
+      "kategori_baru": "Pertanian, Kehutanan, dan Perikanan",
+      "sub_kategori_baru": "Kehutanan dan Penebangan Kayu",
+      "alasan": "Kategori lama 'Kehutanan' tidak termasuk 17 klasifikasi resmi; diperbaiki berdasarkan isi berita (skor=106.5).",
+      "ditemukan_saat_scraping": true
+    },
+    {
+      "judul": "KPU Kota Madiun tetapkan 154.712 pemilih masuk DPT Pilkada 2024",
+      "link": "https://madiunkota.go.id/kpu-kota-madiun-tetapkan-154712-pemilih-dpt-pilkada-2024",
+      "kategori_lama": "Pemerintahan",
+      "sub_kategori_lama": "",
+      "kategori_baru": "Administrasi Pemerintahan",
+      "sub_kategori_baru": "Pemerintahan Umum dan Kebijakan Publik",
+      "alasan": "Kategori lama 'Pemerintahan' tidak termasuk 17 klasifikasi resmi; diperbaiki berdasarkan isi berita (skor=79.5).",
+      "ditemukan_saat_scraping": true
+    },
+    {
+      "judul": "5 Orang Jadi Tersangka Korupsi Proyek Talud Rp 121 Juta di Madiun",
+      "link": "https://www.detik.com/jatim/hukum-dan-kriminal/d-7550123/5-orang-jadi-tersangka-korupsi-proyek-talud-madiun",
+      "kategori_lama": "Konstruksi",
+      "sub_kategori_lama": "Konstruksi Jalan, Jembatan, dan Infrastruktur",
+      "kategori_baru": "Administrasi Pemerintahan",
+      "sub_kategori_baru": "Pertahanan, Keamanan, dan Ketertiban",
+      "alasan": "Kategori lama 'Konstruksi' (skor=0.0) tidak sesuai konten berita; diperbaiki ke 'Administrasi Pemerintahan' / 'Pertahanan, Keamanan, dan Ketertiban' (skor=92.2).",
+      "ditemukan_saat_scraping": true
+    },
+    {
+      "judul": "Festival Manco Madiun 2024 Sukses Digelar, Perayaan Budaya dan Peluncuran Pasar UMKM Kreatif",
+      "link": "https://madiunkab.go.id/festival-manco-madiun-2024-sukses-digelar",
+      "kategori_lama": "Pariwisata",
+      "sub_kategori_lama": "Budaya",
+      "kategori_baru": "Jasa Lainnya",
+      "sub_kategori_baru": "Kesenian, Hiburan, dan Rekreasi",
+      "alasan": "Kategori lama 'Pariwisata' tidak termasuk 17 klasifikasi resmi; diperbaiki berdasarkan isi berita (skor=79.5).",
+      "ditemukan_saat_scraping": true
+    },
+    {
+      "judul": "PT INKA Madiun Kirim Rangkaian Kereta Produksi Baru untuk Peremajaan Armada Nasional",
+      "link": "https://radarmadiun.jawapos.com/ekonomi/2024/09/14/pt-inka-madiun-kirim-rangkaian-kereta-baru",
+      "kategori_lama": "Pertanian, Kehutanan, dan Perikanan",
+      "sub_kategori_lama": "Tanaman Pangan",
+      "kategori_baru": "Industri Pengolahan",
+      "sub_kategori_baru": "Industri Alat Angkutan",
+      "alasan": "Kategori lama 'Pertanian, Kehutanan, dan Perikanan' (skor=0.0) tidak sesuai konten berita; diperbaiki ke 'Industri Pengolahan' / 'Industri Alat Angkutan' (skor=90.0).",
+      "ditemukan_saat_scraping": false
+    },
+    {
+      "judul": "RSUD dr Soedono Madiun Luncurkan Layanan Kesehatan Terpadu Penanganan Stunting",
+      "link": "https://madiuntoday.id/2024/09/11/rsud-dr-soedono-layanan-kesehatan-stunting",
+      "kategori_lama": "Jasa Kesehatan dan Kegiatan Sosial",
+      "sub_kategori_lama": "",
+      "kategori_baru": "Jasa Kesehatan dan Kegiatan Sosial",
+      "sub_kategori_baru": "Jasa Kesehatan",
+      "alasan": "Sub-kategori lama '(kosong)' tidak sesuai untuk 'Jasa Kesehatan dan Kegiatan Sosial'; diperbaiki menjadi 'Jasa Kesehatan'.",
+      "ditemukan_saat_scraping": false
+    },
+    {
+      "judul": "PDAM Tirta Taman Sari Madiun Tingkatkan Distribusi Air Bersih dan Pengelolaan Bank Sampah",
+      "link": "https://madiuntoday.id/2024/09/22/pdam-tirta-taman-sari-air-bersih-bank-sampah",
+      "kategori_lama": "Jasa Keuangan dan Asuransi",
+      "sub_kategori_lama": "Jasa Perantara Keuangan (Perbankan)",
+      "kategori_baru": "Pengadaan Air, Pengelolaan Sampah, Limbah, dan Daur Ulang",
+      "sub_kategori_baru": "Pengadaan Air",
+      "alasan": "Kategori lama 'Jasa Keuangan dan Asuransi' (skor=0.0) tidak sesuai konten berita; diperbaiki ke 'Pengadaan Air, Pengelolaan Sampah, Limbah, dan Daur Ulang' / 'Pengadaan Air' (skor=164.2).",
+      "ditemukan_saat_scraping": false
+    }
+  ],
+  "detail_pencocokan": [
+    {
+      "judul_scraping": "Festival Manco Madiun 2024 Sukses Digelar, Perayaan Budaya dan Peluncuran Pasar UMKM Kreatif",
+      "link_scraping": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPNktRemw2cHVnakdQNVZkT2JPQTA5MmtQVXQxdXJrUE9qcjg0OXJkc1hOUEFKUjZYWlhJUGZkcWUtaUl6S1ZuRkpDT0NDZTNNdWE3Y3BjSE1rZ0VBcC1fOFlkcXI3TUpxYnNWVkRtUWhHTHFFTElUTHNZOUxVcm1IaERfQS1CdzJ5TWxXMW9KcG5KdFVtWWRSQVk0SkI4MGRNWjMzbTNjSHlYQ1lISzNPaEJpZHJaOXc?oc=5",
+      "judul_lama": "Festival Manco Madiun 2024 Sukses Digelar, Perayaan Budaya dan Peluncuran Pasar UMKM Kreatif",
+      "link_lama": "https://madiunkab.go.id/festival-manco-madiun-2024-sukses-digelar",
+      "metode_cocok": "judul+sumber+tanggal",
+      "skor_judul": 1.0
+    },
+    {
+      "judul_scraping": "Perhutani Serahkan Dana Sharing Produksi Kayu kepada Sejumlah LMDH di Madiun",
+      "link_scraping": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQWVRZeC1aYVZzRHdaa0tKaEJGTEs2NEVyWmFMODVtNVMydnlHZ0NPcXBYOHppX1ZKbHJGQTRHbmtnLTRtSmpJeXE2dk1OU0JzUjBBZC0tT0dMNGM5ZHBIREp1U3JoSk5YcFljVmlYT2pYM1JjNVVpRGI4NF9KaTZlZHRUZGJBRjI3SWJCM3JabVFvbXFkOWcyWENnQ050YVBydjV6TA?oc=5",
+      "judul_lama": "Perhutani Serahkan Dana Sharing Produksi Kayu kepada Sejumlah LMDH di Madiun",
+      "link_lama": "https://www.perhutani.co.id/perhutani-serahkan-dana-sharing-produksi-kayu-lmdh-madiun-2024",
+      "metode_cocok": "judul+sumber+tanggal",
+      "skor_judul": 1.0
+    },
+    {
+      "judul_scraping": "KPU Kota Madiun tetapkan 154.712 pemilih masuk DPT Pilkada 2024",
+      "link_scraping": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9jT1Y2aXE5LUJRSDhBYmVyY0o3MDRfelhSYUdicmJnZUxuOTFidVlTZDJBMTMzVFZaSWY0dG5CN1FNbkVJVXUzQ2xyMlMtYVFCckE4ZldjSnZ2blREdlpXMQ?oc=5",
+      "judul_lama": "KPU Kota Madiun tetapkan 154.712 pemilih masuk DPT Pilkada 2024",
+      "link_lama": "https://madiunkota.go.id/kpu-kota-madiun-tetapkan-154712-pemilih-dpt-pilkada-2024",
+      "metode_cocok": "judul+sumber+tanggal",
+      "skor_judul": 1.0
+    },
+    {
+      "judul_scraping": "5 Orang Jadi Tersangka Korupsi Proyek Talud Rp 121 Juta di Madiun",
+      "link_scraping": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMXRhS2IzZUVpWUQtTk1ZSjFxd3NmWGNOUFpLdzB2NmVrdU9TMHVjeFdiZ3lXZnN6YUZJQW1ITl9RT1FlMHZiUlQxWko0QzRhdFVRTXFUZzVoUjg0Q3RubWNhWS1ZQTdab1B3WldFVXBHc2RXUlhKN3VmUVJxdUhza1N1TGlfVmNXVmNfVmhrYzJBMDVrcko0NTJDazVueWNOU1hYQk0tUlNDS29HUW9sbTlmOUhESGpYR29GUWpXSdIBxAFBVV95cUxNelZlU0h6TVBocHQtLUJZMkNHcHlLc1BNMGlaZ2Z0X1Rmczh3YXVuTmJWaWRPRllLZ3hBWjFicmUwN3Z4aEtTeXB6b0ZyQk1sSUpIcXBYQWhwcDRDSmxDRjRMYkNvZ3M5dVl5enNjVGhtZGtlZlNUeEhfUXY5ZjJHZjQxT3JzMmdKWTZMbHVqNUdpQVZxb1g4X3FWREd6c29QNy0tLWlUWEFLWHY0SGt5VkJRX3FxVWVhQzAzOEhfaU13Nm1v?oc=5",
+      "judul_lama": "5 Orang Jadi Tersangka Korupsi Proyek Talud Rp 121 Juta di Madiun",
+      "link_lama": "https://www.detik.com/jatim/hukum-dan-kriminal/d-7550123/5-orang-jadi-tersangka-korupsi-proyek-talud-madiun",
+      "metode_cocok": "judul+sumber+tanggal",
+      "skor_judul": 1.0
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-11-20T13:09:28",
+  "reference_source": "",
+  "output_files": {
+    "csv": "D:\\PROJECT MAGANGHUB\\web scrapping berita Madiun\\output\\berita_madiun_20261120_130916.csv",
+    "excel": "D:\\PROJECT MAGANGHUB\\web scrapping berita Madiun\\output\\berita_madiun_20261120_130916.xlsx",
+    "report_txt": "D:\\PROJECT MAGANGHUB\\web scrapping berita Madiun\\output\\berita_madiun_20261120_130916_laporan.txt"
+  },
+  "ringkasan": {
+    "total_data_ditemukan": 25,
+    "jumlah_data_TRUE": 1,
+    "jumlah_data_FALSE": 24,
+    "jumlah_data_yang_kategorinya_diperbarui": 0
+  },
+  "statistik_detail": {
+    "total_data_ditemukan": 25,
+    "total_scraping_mentah": 25,
+    "jumlah_data_lama_awal": 0,
+    "jumlah_cocok_scraping_true": 0,
+    "jumlah_lama_dipertahankan_true": 1,
+    "jumlah_data_true": 1,
+    "jumlah_data_false": 24,
+    "jumlah_kategori_diperbarui": 0,
+    "total_baris_output": 25,
+    "distribusi_kategori": {
+      "Administrasi Pemerintahan": 15,
+      "Pertanian, Kehutanan, dan Perikanan": 2,
+      "Jasa Pendidikan": 1,
+      "Jasa Kesehatan dan Kegiatan Sosial": 3,
+      "Pengadaan Air, Pengelolaan Sampah, Limbah, dan Daur Ulang": 2,
+      "Perdagangan Besar dan Eceran": 1,
+      "Pengadaan Listrik dan Gas": 1
+    },
+    "distribusi_per_bulan": {
+      "2026-11": {
+        "total": 25,
+        "TRUE": 1,
+        "FALSE": 24
+      }
+    }
+  },
+  "perubahan_kategori": [],
+  "detail_pencocokan": []
+}

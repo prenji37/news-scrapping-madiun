@@ -1,0 +1,6 @@
+2026-11-20 10:12:21 [INFO] core.connectors: Berhasil memuat 10 baris dari Excel: data\contoh_data_september_2024.xlsx (sheet='Data_September_2024')
+2026-11-20 10:12:21 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:12:22 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:12:22 [INFO] core.exporter: File CSV berhasil disimpan: D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\hasil_uji_september_2024.csv (31 baris)
+2026-11-20 10:12:22 [INFO] core.exporter: File Excel berhasil disimpan: D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\hasil_uji_september_2024.xlsx (31 baris)
+2026-11-20 10:12:22 [INFO] core.reporter: Laporan tersimpan: D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\hasil_uji_september_2024_laporan.txt & D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\hasil_uji_september_2024_laporan.json

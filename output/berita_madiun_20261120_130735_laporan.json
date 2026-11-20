@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-11-20T13:07:36",
+  "reference_source": "",
+  "output_files": {
+    "csv": "D:\\PROJECT MAGANGHUB\\web scrapping berita Madiun\\output\\berita_madiun_20261120_130735.csv",
+    "excel": "D:\\PROJECT MAGANGHUB\\web scrapping berita Madiun\\output\\berita_madiun_20261120_130735.xlsx",
+    "report_txt": "D:\\PROJECT MAGANGHUB\\web scrapping berita Madiun\\output\\berita_madiun_20261120_130735_laporan.txt"
+  },
+  "ringkasan": {
+    "total_data_ditemukan": 0,
+    "jumlah_data_TRUE": 0,
+    "jumlah_data_FALSE": 0,
+    "jumlah_data_yang_kategorinya_diperbarui": 0
+  },
+  "statistik_detail": {
+    "total_data_ditemukan": 0,
+    "total_scraping_mentah": 0,
+    "jumlah_data_lama_awal": 0,
+    "jumlah_cocok_scraping_true": 0,
+    "jumlah_lama_dipertahankan_true": 0,
+    "jumlah_data_true": 0,
+    "jumlah_data_false": 0,
+    "jumlah_kategori_diperbarui": 0,
+    "total_baris_output": 0,
+    "distribusi_kategori": {},
+    "distribusi_per_bulan": {}
+  },
+  "perubahan_kategori": [],
+  "detail_pencocokan": []
+}

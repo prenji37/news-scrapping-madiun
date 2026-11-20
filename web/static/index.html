@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <title>Berita Madiun — Data Monitoring (2024–2026+)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR NAVIGASI -->
+    <aside class="sidebar" aria-label="Menu Aplikasi">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">BM</div>
+        <div class="brand-text">
+          <div class="brand-title">Berita Madiun</div>
+          <div class="brand-sub">Data Monitoring</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi Utama">
+        <div class="nav-group">
+          <div class="nav-group-label">Monitoring</div>
+          <button type="button" class="nav-item active" data-view="dashboard">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span>Dashboard</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Pengolahan Data</div>
+          <button type="button" class="nav-item" data-view="scraper">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4"></polygon>
+            </svg>
+            <span>Scraper</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Kontrol Kualitas</div>
+          <button type="button" class="nav-item" data-view="audit">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Audit</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Arsip</div>
+          <button type="button" class="nav-item" data-view="history">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span>History</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-meta-label">Dataset Aktif</div>
+        <div id="sidebarActivePrefix" class="sidebar-meta-value">-</div>
+        <div class="sidebar-meta-hint">Kolom 6: <code>status_upload</code> (TRUE/FALSE)</div>
+      </div>
+    </aside>
+
+    <!-- AREA KONTEN UTAMA -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-heading">
+          <h1 id="pageTitle" class="page-title">Dashboard Monitoring Berita Madiun</h1>
+          <p id="pageSubtitle" class="page-subtitle">
+            Operasional berkelanjutan 2024–2026+ &middot; Pencocokan status upload &amp; klasifikasi 17 Lapangan Usaha
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <a id="btnDownloadCsv" class="btn btn-outline" href="/api/export/csv" download>Unduh CSV</a>
+          <a id="btnDownloadExcel" class="btn btn-primary" href="/api/export/excel" download>Unduh Excel</a>
+          <a id="btnDownloadReport" class="btn btn-ghost" href="/api/export/report" download>Laporan (.txt)</a>
+        </div>
+      </header>
+
+      <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+      <main class="content">
+        <!-- ======================================================= -->
+        <!-- HALAMAN 1: DASHBOARD & TABEL DATA BERITA                -->
+        <!-- ======================================================= -->
+        <section id="view-dashboard" class="view active" aria-label="Dashboard">
+          <!-- KPI Grid (4 Kolom Sejajar) -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-head">
+                <span class="kpi-dot kpi-dot-neutral" aria-hidden="true"></span>
+                <span class="kpi-label">Total Data Ditemukan</span>
+              </div>
+              <div id="kpiFound" class="kpi-value">0</div>
+              <div id="kpiFoundSub" class="kpi-sub">Hasil scraping unik</div>
+            </article>
+
+            <article class="kpi-card kpi-true">
+              <div class="kpi-head">
+                <span class="kpi-dot kpi-dot-true" aria-hidden="true"></span>
+                <span class="kpi-label">Data TRUE</span>
+              </div>
+              <div id="kpiTrue" class="kpi-value">0</div>
+              <div id="kpiTrueSub" class="kpi-sub">Sudah pernah diupload</div>
+            </article>
+
+            <article class="kpi-card kpi-false">
+              <div class="kpi-head">
+                <span class="kpi-dot kpi-dot-false" aria-hidden="true"></span>
+                <span class="kpi-label">Data FALSE</span>
+              </div>
+              <div id="kpiFalse" class="kpi-value">0</div>
+              <div id="kpiFalseSub" class="kpi-sub">Belum diupload</div>
+            </article>
+
+            <article class="kpi-card kpi-updated">
+              <div class="kpi-head">
+                <span class="kpi-dot kpi-dot-updated" aria-hidden="true"></span>
+                <span class="kpi-label">Kategori Diperbarui</span>
+              </div>
+              <div id="kpiUpdated" class="kpi-value">0</div>
+              <div id="kpiUpdatedSub" class="kpi-sub">Disesuaikan ke 17 klasifikasi</div>
+            </article>
+          </div>
+
+          <!-- Grafik Bulanan & Distribusi 17 Kategori -->
+          <div class="charts-grid">
+            <section class="card chart-card" aria-label="Tren Bulanan">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Tren Bulanan (2024–2026+)</h2>
+                  <p class="card-desc">Klik batang bulan untuk menyaring tabel berita berdasarkan periode.</p>
+                </div>
+                <div class="legend-inline">
+                  <span class="legend-item"><span class="legend-dot dot-true"></span>TRUE</span>
+                  <span class="legend-item"><span class="legend-dot dot-false"></span>FALSE</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div id="monthlyChart" class="monthly-chart">
+                  <div class="loading-state">Memuat grafik bulanan...</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card chart-card" aria-label="Distribusi 17 Kategori">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Distribusi 17 Kategori Lapangan Usaha</h2>
+                  <p class="card-desc">Klik baris kategori untuk memfilter data tabel.</p>
+                </div>
+                <span id="totalOutputBadge" class="badge pill pill-neutral">0 baris</span>
+              </div>
+              <div class="card-body">
+                <div id="categoryChart" class="category-chart">
+                  <div class="loading-state">Memuat distribusi kategori...</div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Tabel Data Berita -->
+          <section class="card" aria-label="Tabel Data Berita">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Daftar Berita — Kolom 6: <code>status_upload</code></h2>
+                <p class="card-desc">
+                  Klik badge status untuk mengubah <strong>TRUE/FALSE</strong> atau pilih <strong>Edit</strong> untuk meninjau klasifikasi. Perubahan otomatis tersimpan ke CSV dan Excel.
+                </p>
+              </div>
+              <div class="status-pills" role="group" aria-label="Filter Status Upload">
+                <button type="button" class="status-pill active" data-status="ALL">Semua</button>
+                <button type="button" class="status-pill" data-status="TRUE">TRUE</button>
+                <button type="button" class="status-pill" data-status="FALSE">FALSE</button>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="filter-bar">
+                <input id="filterSearch" type="search" class="input" placeholder="Cari judul, sumber, link, atau ringkasan..." aria-label="Cari berita" />
+                <select id="filterKategori" class="select" aria-label="Filter kategori">
+                  <option value="">Semua 17 Kategori</option>
+                </select>
+                <select id="filterMonth" class="select" aria-label="Filter bulan">
+                  <option value="">Semua Periode Bulan</option>
+                </select>
+                <select id="filterPageSize" class="select select-sm" aria-label="Jumlah baris per halaman">
+                  <option value="20" selected>20 / hal</option>
+                  <option value="50">50 / hal</option>
+                  <option value="100">100 / hal</option>
+                </select>
+                <button id="btnResetFilters" type="button" class="btn btn-ghost">Reset</button>
+              </div>
+
+              <div class="mobile-scroll-hint" aria-hidden="true">Geser tabel ke samping untuk melihat seluruh kolom &rarr;</div>
+              <div class="table-wrap">
+                <table class="table data-table">
+                  <thead>
+                    <tr>
+                      <th class="col-num">#</th>
+                      <th class="col-title">Judul &amp; Tautan</th>
+                      <th>Sumber</th>
+                      <th>Tgl Publikasi</th>
+                      <th>Ringkasan</th>
+                      <th class="col-status">status_upload</th>
+                      <th>Kategori &amp; Sub Kategori</th>
+                      <th>Tgl Ambil</th>
+                      <th class="col-act">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="newsTableBody">
+                    <tr><td colspan="9" class="empty-cell">Memuat data berita...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pagination-bar">
+                <div id="tableInfoText" class="pagination-info">Menampilkan 0 data</div>
+                <div class="pagination-controls">
+                  <button id="btnPrevPage" type="button" class="btn btn-outline btn-sm">Sebelumnya</button>
+                  <span id="pageIndicator" class="page-indicator">Hal 1 / 1</span>
+                  <button id="btnNextPage" type="button" class="btn btn-outline btn-sm">Berikutnya</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- HALAMAN 2: FORM OPERASIONAL SCRAPING & PROGRES          -->
+        <!-- ======================================================= -->
+        <section id="view-scraper" class="view" aria-label="Scraper">
+          <form id="scrapeForm" class="scraper-grid">
+            <!-- Panel Kiri: Sumber Data Pembanding -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Sumber Data Pembanding</h2>
+                  <p class="card-desc">
+                    Hubungkan arsip data yang sudah diupload (2024–2026+). Data lama tetap dipertahankan tanpa penghapusan.
+                  </p>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="ref-tabs" role="tablist" aria-label="Tipe Sumber Referensi">
+                  <button type="button" class="ref-tab active" data-ref-mode="upload">Upload Excel/CSV</button>
+                  <button type="button" class="ref-tab" data-ref-mode="local">File / Folder Lokal</button>
+                  <button type="button" class="ref-tab" data-ref-mode="gsheet">Google Sheets</button>
+                  <button type="button" class="ref-tab" data-ref-mode="database">Database</button>
+                  <button type="button" class="ref-tab" data-ref-mode="none">Tanpa Referensi</button>
+                </div>
+
+                <!-- Panel Upload -->
+                <div class="ref-panel active" data-ref-panel="upload">
+                  <div id="dropZone" class="drop-zone">
+                    <input id="fileUploadInput" type="file" accept=".xlsx,.xlsm,.csv,.db,.sqlite" hidden />
+                    <div class="drop-zone-title">Seret file Excel (.xlsx) atau CSV ke area ini</div>
+                    <div class="drop-zone-sub">
+                      atau <button type="button" id="btnChooseFile" class="link-btn">pilih berkas dari komputer</button>
+                    </div>
+                    <div id="uploadStatus" class="upload-status"></div>
+                  </div>
+                  <div class="form-group">
+                    <label class="label" for="inputUploadedPath">Berkas Terunggah Aktif</label>
+                    <input id="inputUploadedPath" type="text" class="input" readonly placeholder="Belum ada berkas yang diunggah" />
+                  </div>
+                </div>
+
+                <!-- Panel File / Folder Lokal -->
+                <div class="ref-panel" data-ref-panel="local">
+                  <div class="form-group">
+                    <label class="label" for="selectLocalRef">Pilih Berkas dari Direktori <code>data/</code></label>
+                    <select id="selectLocalRef" class="select"></select>
+                  </div>
+                  <div class="form-group">
+                    <label class="label" for="inputLocalRefPath">Path File, Folder Bulanan, atau Multi-Sumber (pisahkan koma)</label>
+                    <input id="inputLocalRefPath" type="text" class="input" value="data/contoh_data_upload_2024_2026.xlsx" placeholder="Contoh: data/arsip_bulanan/" />
+                  </div>
+                  <div class="form-row-inline">
+                    <div class="form-group">
+                      <label class="label" for="inputLocalSheet">Nama Sheet Excel (opsional)</label>
+                      <input id="inputLocalSheet" type="text" class="input" placeholder="Kosongkan untuk sheet pertama" />
+                    </div>
+                    <div class="form-group form-group-check">
+                      <label class="checkbox-row">
+                        <input id="chkAllSheets" type="checkbox" />
+                        <span>Baca seluruh sheet (<code>--all-sheets</code>)</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel Google Sheets -->
+                <div class="ref-panel" data-ref-panel="gsheet">
+                  <div class="form-group">
+                    <label class="label" for="inputGsheetUrl">URL atau Spreadsheet ID Google Sheets</label>
+                    <input id="inputGsheetUrl" type="text" class="input" placeholder="Masukkan URL Google Sheet" />
+                  </div>
+                  <div class="form-row-inline">
+                    <div class="form-group">
+                      <label class="label" for="inputGsheetGid">GID Tab (Link Publik)</label>
+                      <input id="inputGsheetGid" type="text" class="input" placeholder="0 (otomatis dari URL)" />
+                    </div>
+                    <div class="form-group">
+                      <label class="label" for="inputGsheetName">Nama Sheet (Service Account)</label>
+                      <input id="inputGsheetName" type="text" class="input" placeholder="Opsional" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="label" for="inputGsheetCreds">Path Service Account JSON (opsional)</label>
+                    <input id="inputGsheetCreds" type="text" class="input" placeholder="credentials/service_account.json" />
+                  </div>
+                </div>
+
+                <!-- Panel Database -->
+                <div class="ref-panel" data-ref-panel="database">
+                  <div class="form-group">
+                    <label class="label" for="inputDbUrl">URL Koneksi Database (SQLite / MySQL / PostgreSQL)</label>
+                    <input id="inputDbUrl" type="text" class="input" value="sqlite:///data/contoh_data_upload_2024_2026.db" placeholder="sqlite:///data/berita.db" />
+                  </div>
+                  <div class="form-group">
+                    <label class="label" for="inputDbTable">Nama Tabel</label>
+                    <input id="inputDbTable" type="text" class="input" value="berita_madiun" placeholder="berita_madiun" />
+                  </div>
+                </div>
+
+                <!-- Panel Tanpa Referensi -->
+                <div class="ref-panel" data-ref-panel="none">
+                  <div class="info-banner">
+                    Mode tanpa referensi aktif. Seluruh berita hasil scraping akan diklasifikasikan ke 17 Lapangan Usaha dan ditandai <strong>FALSE</strong>.
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+                <div class="form-section-title">Opsi Sinkronisasi &amp; Status Referensi</div>
+                <div class="checkbox-stack">
+                  <label class="checkbox-row">
+                    <input id="chkRefAllUploaded" type="checkbox" />
+                    <span>Tandai seluruh baris referensi sebagai <code>TRUE</code> (sudah diupload)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input id="chkSyncSource" type="checkbox" />
+                    <span>Sinkronkan kembali ke sumber referensi secara non-destruktif (dengan backup otomatis)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Kanan: Pengaturan Scraping, Rentang Waktu, Kata Kunci, Output -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Pengaturan Scraping</h2>
+                  <p class="card-desc">Konfigurasi periode penarikan Google News RSS, kriteria pencocokan, dan berkas output.</p>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <!-- Kelompok: Rentang Waktu -->
+                <div class="form-section-title">Rentang Waktu</div>
+                <div class="form-group">
+                  <label class="label" for="selectScrapeMode">Mode Periode</label>
+                  <select id="selectScrapeMode" class="select">
+                    <option value="monthly" selected>Berkelanjutan Bulanan (2024-09 s.d. 2026-12)</option>
+                    <option value="latest">Berita Terbaru (Operasional Harian / Mingguan)</option>
+                    <option value="date_range">Rentang Tanggal Kustom (YYYY-MM-DD)</option>
+                  </select>
+                </div>
+
+                <div id="monthlyInputs" class="form-row-inline">
+                  <div class="form-group">
+                    <label class="label" for="inputStartMonth">Dari Bulan</label>
+                    <input id="inputStartMonth" type="month" class="input" value="2024-09" />
+                  </div>
+                  <div class="form-group">
+                    <label class="label" for="inputEndMonth">Sampai Bulan</label>
+                    <input id="inputEndMonth" type="month" class="input" value="2026-12" />
+                  </div>
+                </div>
+
+                <div id="dateRangeInputs" class="form-row-inline hidden">
+                  <div class="form-group">
+                    <label class="label" for="inputDateFrom">Tanggal Mulai</label>
+                    <input id="inputDateFrom" type="date" class="input" value="2026-10-01" placeholder="Pilih rentang tanggal" />
+                  </div>
+                  <div class="form-group">
+                    <label class="label" for="inputDateTo">Tanggal Akhir (Eksklusif)</label>
+                    <input id="inputDateTo" type="date" class="input" value="2026-12-01" placeholder="Pilih rentang tanggal" />
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Kelompok: Kata Kunci & Batas Hasil -->
+                <div class="form-section-title">Kata Kunci &amp; Batas Hasil</div>
+                <div class="form-group">
+                  <label class="label" for="inputQueries">Kata Kunci Pencarian (pisahkan koma)</label>
+                  <input id="inputQueries" type="text" class="input" value="Madiun" placeholder="Masukkan kata kunci" />
+                </div>
+
+                <div class="form-row-inline">
+                  <div class="form-group">
+                    <label class="label" for="inputMaxPerQuery">Maks. Berita / Kata Kunci</label>
+                    <input id="inputMaxPerQuery" type="number" class="input" min="5" max="100" value="25" />
+                  </div>
+                  <div class="form-group">
+                    <label class="label" for="inputDelay">Jeda Permintaan (detik)</label>
+                    <input id="inputDelay" type="number" class="input" min="0" max="5" step="0.1" value="0.3" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="label">Kolom Pencocokan Aktif</label>
+                  <div class="match-fields-grid">
+                    <label class="chip-check"><input type="checkbox" name="match_field" value="link" checked /> URL Berita</label>
+                    <label class="chip-check"><input type="checkbox" name="match_field" value="judul" checked /> Judul Berita</label>
+                    <label class="chip-check"><input type="checkbox" name="match_field" value="tanggal_publikasi" checked /> Tgl Publikasi</label>
+                    <label class="chip-check"><input type="checkbox" name="match_field" value="sumber" checked /> Sumber / Media</label>
+                    <label class="chip-check"><input type="checkbox" name="match_field" value="kategori" checked /> Kategori</label>
+                    <label class="chip-check"><input type="checkbox" name="match_field" value="sub_kategori" checked /> Sub Kategori</label>
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Kelompok: Pengaturan Output -->
+                <div class="form-section-title">Pengaturan Output</div>
+                <div class="form-group">
+                  <label class="label" for="inputOutputPrefix">Nama Awalan Berkas Output (opsional)</label>
+                  <input id="inputOutputPrefix" type="text" class="input" placeholder="Default: berita_madiun_YYYYMMDD_HHMMSS" />
+                </div>
+
+                <div class="form-actions">
+                  <button id="btnStartScrape" type="submit" class="btn btn-primary btn-lg">
+                    Jalankan Scraping
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <!-- Panel Progres Scraping -->
+          <section id="jobProgressCard" class="card hidden" aria-label="Progres Scraping">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Progres Proses Scraping</h2>
+                <p id="jobLabel" class="card-desc">Menunggu proses...</p>
+              </div>
+              <span id="jobStatusBadge" class="badge pill pill-neutral">IDLE</span>
+            </div>
+            <div class="card-body">
+              <div class="progress-track">
+                <div id="jobProgressBar" class="progress-fill" style="width: 0%"></div>
+              </div>
+              <div class="job-meta-row">
+                <span id="jobStepText">Langkah 0 / 0</span>
+                <span id="jobFoundText">Ditemukan: 0 berita</span>
+              </div>
+              <pre id="jobLogConsole" class="log-console"></pre>
+            </div>
+          </section>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- HALAMAN 3: AUDIT KATEGORI, PENCOCOKAN & SIMULATOR       -->
+        <!-- ======================================================= -->
+        <section id="view-audit" class="view" aria-label="Audit">
+          <!-- Ringkasan Audit di Bagian Atas -->
+          <div class="audit-summary-strip">
+            <div class="summary-chip">
+              <span class="kpi-label">Perubahan Kategori Data Lama</span>
+              <span id="auditUpdateCount" class="badge pill pill-indigo">0 diperbarui</span>
+            </div>
+            <div class="summary-chip">
+              <span class="kpi-label">Pencocokan Data TRUE</span>
+              <span id="auditMatchCount" class="badge pill pill-true">0 cocok</span>
+            </div>
+          </div>
+
+          <!-- Tabel 1: Log Perubahan Kategori -->
+          <section class="card" aria-label="Log Perubahan Kategori">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Log Perubahan Kategori Data Lama</h2>
+                <p class="card-desc">Rincian baris yang kategori atau sub-kategorinya diperbaiki sesuai 17 klasifikasi Lapangan Usaha.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="mobile-scroll-hint" aria-hidden="true">Geser tabel ke samping untuk melihat seluruh kolom &rarr;</div>
+              <div class="table-wrap">
+                <table class="table data-table">
+                  <thead>
+                    <tr>
+                      <th class="col-num">#</th>
+                      <th>Judul Berita</th>
+                      <th>Kategori &amp; Sub Lama</th>
+                      <th>Kategori &amp; Sub Baru</th>
+                      <th>Alasan Perbaikan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="auditUpdatesBody">
+                    <tr><td colspan="5" class="empty-cell">Belum ada data perubahan kategori.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tabel 2: Log Pencocokan TRUE -->
+          <section class="card" aria-label="Log Pencocokan Data TRUE">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Log Pencocokan Data TRUE</h2>
+                <p class="card-desc">Metode pencocokan multikolom yang mengidentifikasi berita sudah pernah diupload sebelumnya.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="mobile-scroll-hint" aria-hidden="true">Geser tabel ke samping untuk melihat seluruh kolom &rarr;</div>
+              <div class="table-wrap">
+                <table class="table data-table">
+                  <thead>
+                    <tr>
+                      <th class="col-num">#</th>
+                      <th>Judul Hasil Scraping</th>
+                      <th>Judul Data Referensi</th>
+                      <th>Metode Pencocokan</th>
+                      <th>Skor</th>
+                    </tr>
+                  </thead>
+                  <tbody id="auditMatchesBody">
+                    <tr><td colspan="5" class="empty-cell">Belum ada data cocok pada run aktif.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel Terpisah: Simulator Klasifikasi -->
+          <section class="card" aria-label="Simulator Klasifikasi">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Simulator Klasifikasi 17 Kategori</h2>
+                <p class="card-desc">Uji prediksi kategori, sub-kategori, skor, dan status perbaikan untuk satu judul atau ringkasan berita.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="tester-grid">
+                <div>
+                  <div class="form-group">
+                    <label class="label" for="testJudul">Judul Berita</label>
+                    <input id="testJudul" type="text" class="input" placeholder="Masukkan judul berita yang ingin diuji" />
+                  </div>
+                  <div class="form-group">
+                    <label class="label" for="testRingkasan">Ringkasan / Isi Berita (opsional)</label>
+                    <textarea id="testRingkasan" class="textarea" rows="3" placeholder="Tempel ringkasan atau potongan isi berita"></textarea>
+                  </div>
+                  <div class="form-row-inline">
+                    <div class="form-group">
+                      <label class="label" for="testOldKat">Kategori Lama (opsional)</label>
+                      <input id="testOldKat" type="text" class="input" placeholder="Contoh: Pertanian" />
+                    </div>
+                    <div class="form-group">
+                      <label class="label" for="testOldSub">Sub Kategori Lama (opsional)</label>
+                      <input id="testOldSub" type="text" class="input" placeholder="Contoh: Padi" />
+                    </div>
+                  </div>
+                  <button id="btnRunClassifyTest" type="button" class="btn btn-primary">Uji Klasifikasi</button>
+                </div>
+
+                <div id="classifyResultBox" class="result-box">
+                  <div class="result-placeholder">Hasil prediksi kategori, sub-kategori, dan skor akan ditampilkan di sini.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- HALAMAN 4: RIWAYAT OUTPUT & PANDUAN INTEGRASI           -->
+        <!-- ======================================================= -->
+        <section id="view-history" class="view" aria-label="History">
+          <section class="card" aria-label="Riwayat Output">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Riwayat Output Tersimpan (<code>output/</code>)</h2>
+                <p class="card-desc">Muat kembali hasil scraping sebelumnya ke dashboard atau unduh berkas CSV dan Excel.</p>
+              </div>
+              <button id="btnRefreshHistory" type="button" class="btn btn-outline btn-sm">Muat Ulang</button>
+            </div>
+            <div class="card-body">
+              <div class="mobile-scroll-hint" aria-hidden="true">Geser tabel ke samping untuk melihat seluruh kolom &rarr;</div>
+              <div class="table-wrap">
+                <table class="table data-table">
+                  <thead>
+                    <tr>
+                      <th>Prefix Run</th>
+                      <th>Waktu Pembuatan</th>
+                      <th>Sumber Referensi</th>
+                      <th>Ringkasan Hasil</th>
+                      <th class="col-act-wide">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyTableBody">
+                    <tr><td colspan="5" class="empty-cell">Belum ada hasil scraping tersimpan.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-label="Panduan Integrasi">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Panduan Koneksi Data Pembanding</h2>
+                <p class="card-desc">Ringkasan cara menghubungkan arsip data mulai September 2024 hingga 2026+.</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="guide-grid">
+                <div class="guide-item">
+                  <h3>1. File Excel (.xlsx) &amp; Multi-Sheet</h3>
+                  <p>Unggah melalui tab <strong>Upload Excel/CSV</strong> atau pilih pada tab <strong>File / Folder Lokal</strong>. Aktifkan <code>--all-sheets</code> bila satu workbook berisi beberapa tab bulanan.</p>
+                </div>
+                <div class="guide-item">
+                  <h3>2. File CSV &amp; Folder Arsip Bulanan</h3>
+                  <p>Mendukung delimiter koma (<code>,</code>) maupun titik koma (<code>;</code>). Masukkan path folder (mis. <code>data/arsip_bulanan/</code>) untuk menggabungkan seluruh berkas bulanan otomatis.</p>
+                </div>
+                <div class="guide-item">
+                  <h3>3. Google Sheets (Publik &amp; Privat)</h3>
+                  <p>Untuk tautan publik, ubah akses menjadi <em>Siapa saja yang memiliki link (Viewer)</em> lalu tempel URL-nya. Untuk sheet privat atau sinkronisasi tulis, sertakan path Service Account JSON.</p>
+                </div>
+                <div class="guide-item">
+                  <h3>4. Database (SQLite, MySQL, PostgreSQL)</h3>
+                  <p>SQLite langsung digunakan melalui URL <code>sqlite:///data/contoh_data_upload_2024_2026.db</code>. MySQL/PostgreSQL didukung menggunakan connection string SQLAlchemy.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT DATA BERITA -->
+  <div id="editModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="editModalTitle" class="modal-title">Edit Data Berita</h3>
+        <button id="btnCloseModal" type="button" class="icon-close" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="editModalJudul" class="modal-article-title"></div>
+        <div class="form-group">
+          <label class="label" for="editStatus">Status Upload — Kolom 6 (<code>status_upload</code>)</label>
+          <select id="editStatus" class="select">
+            <option value="TRUE">TRUE (Sudah Diupload)</option>
+            <option value="FALSE">FALSE (Belum Diupload)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label" for="editKategori">Kategori (17 Lapangan Usaha Resmi)</label>
+          <select id="editKategori" class="select"></select>
+        </div>
+        <div class="form-group">
+          <label class="label" for="editSubKategori">Sub Kategori</label>
+          <select id="editSubKategori" class="select"></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnCancelEdit" type="button" class="btn btn-outline">Batal</button>
+        <button id="btnSaveEdit" type="button" class="btn btn-primary">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

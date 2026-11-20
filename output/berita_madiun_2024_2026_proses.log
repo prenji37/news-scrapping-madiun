@@ -1,0 +1,90 @@
+2026-11-20 10:22:45 [INFO] core.connectors: Berhasil memuat 12 baris dari Excel: data\contoh_data_upload_2024_2026.xlsx (sheet='Data_Upload_2024_2026')
+2026-11-20 10:22:45 [INFO] scraper.google_news: Memulai scraping berkelanjutan bulanan: 2024-09 s.d. 2026-12 (28 bulan, 1 kata kunci)
+2026-11-20 10:22:45 [INFO] scraper.google_news: === Periode [1/28]: 2024-09 (2024-09-01 s.d. < 2024-10-01) ===
+2026-11-20 10:22:45 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:45 [INFO] scraper.google_news:   -> Ditemukan 23 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:46 [INFO] scraper.google_news: === Periode [2/28]: 2024-10 (2024-10-01 s.d. < 2024-11-01) ===
+2026-11-20 10:22:46 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:46 [INFO] scraper.google_news:   -> Ditemukan 5 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:46 [INFO] scraper.google_news: === Periode [3/28]: 2024-11 (2024-11-01 s.d. < 2024-12-01) ===
+2026-11-20 10:22:46 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:47 [INFO] scraper.google_news:   -> Ditemukan 9 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:47 [INFO] scraper.google_news: === Periode [4/28]: 2024-12 (2024-12-01 s.d. < 2025-01-01) ===
+2026-11-20 10:22:47 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:47 [INFO] scraper.google_news:   -> Ditemukan 5 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:48 [INFO] scraper.google_news: === Periode [5/28]: 2025-01 (2025-01-01 s.d. < 2025-02-01) ===
+2026-11-20 10:22:48 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:48 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:48 [INFO] scraper.google_news: === Periode [6/28]: 2025-02 (2025-02-01 s.d. < 2025-03-01) ===
+2026-11-20 10:22:48 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:49 [INFO] scraper.google_news:   -> Ditemukan 7 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:49 [INFO] scraper.google_news: === Periode [7/28]: 2025-03 (2025-03-01 s.d. < 2025-04-01) ===
+2026-11-20 10:22:49 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:49 [INFO] scraper.google_news:   -> Ditemukan 14 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:50 [INFO] scraper.google_news: === Periode [8/28]: 2025-04 (2025-04-01 s.d. < 2025-05-01) ===
+2026-11-20 10:22:50 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:50 [INFO] scraper.google_news:   -> Ditemukan 8 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:50 [INFO] scraper.google_news: === Periode [9/28]: 2025-05 (2025-05-01 s.d. < 2025-06-01) ===
+2026-11-20 10:22:50 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:51 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:51 [INFO] scraper.google_news: === Periode [10/28]: 2025-06 (2025-06-01 s.d. < 2025-07-01) ===
+2026-11-20 10:22:51 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:51 [INFO] scraper.google_news:   -> Ditemukan 17 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:52 [INFO] scraper.google_news: === Periode [11/28]: 2025-07 (2025-07-01 s.d. < 2025-08-01) ===
+2026-11-20 10:22:52 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:52 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:52 [INFO] scraper.google_news: === Periode [12/28]: 2025-08 (2025-08-01 s.d. < 2025-09-01) ===
+2026-11-20 10:22:52 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:53 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:53 [INFO] scraper.google_news: === Periode [13/28]: 2025-09 (2025-09-01 s.d. < 2025-10-01) ===
+2026-11-20 10:22:53 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:54 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:54 [INFO] scraper.google_news: === Periode [14/28]: 2025-10 (2025-10-01 s.d. < 2025-11-01) ===
+2026-11-20 10:22:54 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:54 [INFO] scraper.google_news:   -> Ditemukan 19 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:55 [INFO] scraper.google_news: === Periode [15/28]: 2025-11 (2025-11-01 s.d. < 2025-12-01) ===
+2026-11-20 10:22:55 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:55 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:55 [INFO] scraper.google_news: === Periode [16/28]: 2025-12 (2025-12-01 s.d. < 2026-01-01) ===
+2026-11-20 10:22:55 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:56 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:56 [INFO] scraper.google_news: === Periode [17/28]: 2026-01 (2026-01-01 s.d. < 2026-02-01) ===
+2026-11-20 10:22:56 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:56 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:57 [INFO] scraper.google_news: === Periode [18/28]: 2026-02 (2026-02-01 s.d. < 2026-03-01) ===
+2026-11-20 10:22:57 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:57 [INFO] scraper.google_news:   -> Ditemukan 17 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:57 [INFO] scraper.google_news: === Periode [19/28]: 2026-03 (2026-03-01 s.d. < 2026-04-01) ===
+2026-11-20 10:22:57 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:58 [INFO] scraper.google_news:   -> Ditemukan 18 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:58 [INFO] scraper.google_news: === Periode [20/28]: 2026-04 (2026-04-01 s.d. < 2026-05-01) ===
+2026-11-20 10:22:58 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:59 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:22:59 [INFO] scraper.google_news: === Periode [21/28]: 2026-05 (2026-05-01 s.d. < 2026-06-01) ===
+2026-11-20 10:22:59 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:22:59 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:23:00 [INFO] scraper.google_news: === Periode [22/28]: 2026-06 (2026-06-01 s.d. < 2026-07-01) ===
+2026-11-20 10:23:00 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:23:00 [INFO] scraper.google_news:   -> Ditemukan 22 berita untuk kata kunci 'Madiun'
+2026-11-20 10:23:01 [INFO] scraper.google_news: === Periode [23/28]: 2026-07 (2026-07-01 s.d. < 2026-08-01) ===
+2026-11-20 10:23:01 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:23:01 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:23:02 [INFO] scraper.google_news: === Periode [24/28]: 2026-08 (2026-08-01 s.d. < 2026-09-01) ===
+2026-11-20 10:23:02 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:23:02 [INFO] scraper.google_news:   -> Ditemukan 20 berita untuk kata kunci 'Madiun'
+2026-11-20 10:23:02 [INFO] scraper.google_news: === Periode [25/28]: 2026-09 (2026-09-01 s.d. < 2026-10-01) ===
+2026-11-20 10:23:02 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:23:03 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:23:03 [INFO] scraper.google_news: === Periode [26/28]: 2026-10 (2026-10-01 s.d. < 2026-11-01) ===
+2026-11-20 10:23:03 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:23:04 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:23:04 [INFO] scraper.google_news: === Periode [27/28]: 2026-11 (2026-11-01 s.d. < 2026-12-01) ===
+2026-11-20 10:23:04 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:23:05 [INFO] scraper.google_news:   -> Ditemukan 25 berita untuk kata kunci 'Madiun'
+2026-11-20 10:23:05 [INFO] scraper.google_news: === Periode [28/28]: 2026-12 (2026-12-01 s.d. < 2027-01-01) ===
+2026-11-20 10:23:05 [INFO] scraper.google_news: Mengambil Google News RSS [1/1]: q='Madiun'
+2026-11-20 10:23:05 [INFO] scraper.google_news:   -> Ditemukan 0 berita untuk kata kunci 'Madiun'
+2026-11-20 10:23:05 [INFO] scraper.google_news: Scraping berkelanjutan selesai (2024-09 s.d. 2026-12): total 534 berita mentah ditemukan.
+2026-11-20 10:23:09 [INFO] core.exporter: File CSV berhasil disimpan: D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\berita_madiun_2024_2026.csv (532 baris)
+2026-11-20 10:23:09 [INFO] core.exporter: File Excel berhasil disimpan: D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\berita_madiun_2024_2026.xlsx (532 baris)
+2026-11-20 10:23:09 [INFO] core.reporter: Laporan tersimpan: D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\berita_madiun_2024_2026_laporan.txt & D:\PROJECT MAGANGHUB\web scrapping berita Madiun\output\berita_madiun_2024_2026_laporan.json
