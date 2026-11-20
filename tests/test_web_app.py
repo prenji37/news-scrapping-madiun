@@ -202,5 +202,140 @@ class TestWebDashboardAPI(unittest.TestCase):
         self.assertTrue(data["repair"]["diperbarui"])
 
 
+class TestVercelWSGIEntrypoint(unittest.TestCase):
+    """Pengujian entrypoint WSGI Vercel (main.app / main.application) & mode serverless."""
+
+    def _call_wsgi(
+        self,
+        wsgi_app,
+        method: str,
+        path: str,
+        query: str = "",
+        body: bytes = b"",
+        content_type: str = "",
+    ) -> tuple[int, dict[str, str], bytes]:
+        captured: dict[str, object] = {}
+
+        def start_response(status: str, headers: list[tuple[str, str]]) -> None:
+            captured["status"] = int(status.split(" ", 1)[0])
+            captured["headers"] = dict(headers)
+
+        environ = {
+            "REQUEST_METHOD": method,
+            "PATH_INFO": path,
+            "QUERY_STRING": query,
+            "CONTENT_LENGTH": str(len(body)),
+            "CONTENT_TYPE": content_type,
+            "wsgi.input": io.BytesIO(body),
+            "wsgi.version": (1, 0),
+            "wsgi.url_scheme": "https",
+            "wsgi.errors": io.StringIO(),
+            "wsgi.multithread": True,
+            "wsgi.multiprocess": False,
+            "wsgi.run_once": False,
+        }
+        chunks = wsgi_app(environ, start_response)
+        raw = b"".join(chunks)
+        return int(captured["status"]), dict(captured["headers"]), raw  # type: ignore[arg-type]
+
+    def test_main_exports_vercel_entrypoint(self) -> None:
+        import main as root_main
+
+        self.assertTrue(hasattr(root_main, "app"))
+        self.assertTrue(hasattr(root_main, "application"))
+        self.assertTrue(callable(root_main.app))
+        self.assertIs(root_main.app, root_main.application)
+
+    def test_wsgi_routes_and_serverless_sync_job(self) -> None:
+        from web.wsgi import create_wsgi_app
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            data_dir = tmp_dir / "data"
+            out_dir = tmp_dir / "output"
+            generate_sample_files(data_dir)
+
+            svc = ScraperWebService(
+                data_dir=data_dir,
+                output_dir=out_dir,
+                auto_load_latest=False,
+                sync_jobs=True,  # Simulasi mode serverless Vercel
+            )
+            wsgi_app = create_wsgi_app(service=svc)
+
+            st_idx, _, html_body = self._call_wsgi(wsgi_app, "GET", "/")
+            self.assertEqual(st_idx, 200)
+            self.assertIn(b"Dashboard Monitoring Berita Madiun", html_body)
+
+            st_css, _, _ = self._call_wsgi(wsgi_app, "GET", "/static/styles.css")
+            self.assertEqual(st_css, 200)
+
+            st_health, _, health_raw = self._call_wsgi(wsgi_app, "GET", "/api/health")
+            self.assertEqual(st_health, 200)
+            self.assertEqual(json.loads(health_raw)["status"], "ok")
+
+            # Upload file CSV via WSGI multipart
+            boundary = "----VercelWsgiBoundary"
+            csv_bytes = (
+                "judul,link,sumber,tanggal_publikasi,ringkasan\n"
+                "PLN UP3 Madiun Tambah Gardu Listrik Baru 2026,"
+                "https://example.com/pln-gardu-2026,MadiunToday,2026-11-20,"
+                "Peningkatan keandalan jaringan listrik PLN di Kota Madiun.\n"
+            ).encode("utf-8")
+            mp_body = (
+                f"--{boundary}\r\n"
+                f'Content-Disposition: form-data; name="file"; filename="vercel_uji.csv"\r\n'
+                f"Content-Type: text/csv\r\n\r\n"
+            ).encode("utf-8") + csv_bytes + f"\r\n--{boundary}--\r\n".encode("utf-8")
+
+            st_up, _, up_raw = self._call_wsgi(
+                wsgi_app,
+                "POST",
+                "/api/upload-ref",
+                body=mp_body,
+                content_type=f"multipart/form-data; boundary={boundary}",
+            )
+            self.assertEqual(st_up, 200)
+            uploaded = json.loads(up_raw)
+
+            # Jalankan scrape job sinkron (serverless mode -> langsung completed)
+            scrape_body = json.dumps(
+                {
+                    "ref_mode": "local",
+                    "ref_source": str(data_dir / "contoh_data_upload_2024_2026.xlsx"),
+                    "scrape_mode": "file",
+                    "scraped_input": uploaded["abs_path"],
+                    "output_prefix": "uji_vercel_wsgi",
+                }
+            ).encode("utf-8")
+            st_sc, _, sc_raw = self._call_wsgi(
+                wsgi_app,
+                "POST",
+                "/api/scrape",
+                body=scrape_body,
+                content_type="application/json",
+            )
+            self.assertEqual(st_sc, 202)
+            job = json.loads(sc_raw)
+            self.assertEqual(job["status"], "completed")
+
+            # Cek polling GET /api/jobs/<id> (termasuk baca dari file JSON tersimpan)
+            st_job, _, job_raw = self._call_wsgi(wsgi_app, "GET", f"/api/jobs/{job['job_id']}")
+            self.assertEqual(st_job, 200)
+            self.assertEqual(json.loads(job_raw)["status"], "completed")
+
+            # Cek ekspor CSV & Excel via WSGI
+            st_csv, _, csv_out = self._call_wsgi(wsgi_app, "GET", "/api/export/csv")
+            self.assertEqual(st_csv, 200)
+            rows = list(csv.reader(io.StringIO(csv_out.decode("utf-8-sig"))))
+            self.assertEqual(rows[0][5], "status_upload")
+
+            st_xlsx, _, xlsx_out = self._call_wsgi(wsgi_app, "GET", "/api/export/excel")
+            self.assertEqual(st_xlsx, 200)
+            wb = load_workbook(io.BytesIO(xlsx_out))
+            self.assertEqual(wb["Data_Berita"].cell(1, 6).value, "status_upload")
+            wb.close()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

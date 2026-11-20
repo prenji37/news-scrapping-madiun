@@ -21,6 +21,11 @@ from core.matcher import ReconcileResult, reconcile_articles
 from core.reporter import format_report_text, save_reports
 from data.sample_generator import generate_sample_files
 from scraper.google_news import scrape_google_news, scrape_google_news_monthly
+from web.wsgi import create_wsgi_app
+
+# Entrypoint WSGI top-level untuk deployment Vercel (memenuhi syarat export "app" / "application")
+app = create_wsgi_app()
+application = app
 
 
 def _configure_logging(log_file: Path | None = None, verbose: bool = False) -> None:

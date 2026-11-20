@@ -5,7 +5,10 @@ from __future__ import annotations
 import datetime as dt
 import json
 import logging
+import os
 import re
+import shutil
+import tempfile
 import threading
 import uuid
 from dataclasses import asdict
@@ -104,21 +107,64 @@ def _compute_stats_from_rows(
     )
 
 
+def _is_serverless_env() -> bool:
+    """Deteksi apakah aplikasi berjalan di lingkungan serverless (Vercel / AWS Lambda)."""
+    return bool(
+        os.environ.get("VERCEL")
+        or os.environ.get("VERCEL_ENV")
+        or os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
+    )
+
+
+def _seed_runtime_dir(src_dir: Path, dst_dir: Path) -> None:
+    """Salin berkas awal dari bundle read-only ke direktori runtime tulis (/tmp) bila belum ada."""
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    if not src_dir.exists() or not src_dir.is_dir():
+        return
+    for item in src_dir.iterdir():
+        if not item.is_file():
+            continue
+        if item.name.startswith("~$") or "_backup_" in item.stem.lower():
+            continue
+        if item.suffix.lower() not in {".xlsx", ".xlsm", ".csv", ".db", ".sqlite", ".sqlite3", ".json", ".txt"}:
+            continue
+        target = dst_dir / item.name
+        if not target.exists():
+            try:
+                shutil.copy2(item, target)
+            except OSError as exc:
+                logger.debug("Lewati penyalinan seed %s: %s", item.name, exc)
+
+
 class ScraperWebService:
-    """Mengelola state dataset aktif, job scraping latar belakang, upload file, dan ekspor."""
+    """Mengelola state dataset aktif, job scraping, upload file, dan ekspor (lokal maupun Vercel)."""
 
     def __init__(
         self,
-        data_dir: str | Path = DATA_DIR,
-        output_dir: str | Path = OUTPUT_DIR,
+        data_dir: str | Path | None = None,
+        output_dir: str | Path | None = None,
         auto_load_latest: bool = True,
+        sync_jobs: bool | None = None,
     ) -> None:
-        self.data_dir = Path(data_dir)
+        serverless = _is_serverless_env()
+        self.sync_jobs = serverless if sync_jobs is None else sync_jobs
+
+        if data_dir is None and output_dir is None and serverless:
+            runtime_root = Path(tempfile.gettempdir()) / "berita_madiun_runtime"
+            self.data_dir = runtime_root / "data"
+            self.output_dir = runtime_root / "output"
+            _seed_runtime_dir(DATA_DIR, self.data_dir)
+            _seed_runtime_dir(OUTPUT_DIR, self.output_dir)
+        else:
+            self.data_dir = Path(data_dir) if data_dir is not None else DATA_DIR
+            self.output_dir = Path(output_dir) if output_dir is not None else OUTPUT_DIR
+
         self.uploads_dir = self.data_dir / "uploads"
-        self.output_dir = Path(output_dir)
+        self.jobs_dir = self.output_dir / "_jobs"
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.uploads_dir.mkdir(parents=True, exist_ok=True)
         self.output_dir.mkdir(parents=True, exist_ok=True)
+        self.jobs_dir.mkdir(parents=True, exist_ok=True)
 
         self._lock = threading.RLock()
         self.active_prefix: str = ""
@@ -562,8 +608,18 @@ class ScraperWebService:
             response["repair"] = asdict(rep)
         return response
 
+    def _persist_job_unlocked(self, job_id: str) -> None:
+        job = self.jobs.get(job_id)
+        if not job:
+            return
+        try:
+            job_file = self.jobs_dir / f"{job_id}.json"
+            job_file.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
+        except OSError:
+            pass
+
     def start_scrape_job(self, payload: dict[str, Any]) -> dict[str, Any]:
-        """Mulai job scraping & pencocokan secara asinkron di thread terpisah."""
+        """Mulai job scraping & pencocokan (async di PC lokal, sinkron pada serverless Vercel)."""
         job_id = uuid.uuid4().hex[:12]
         job: dict[str, Any] = {
             "job_id": job_id,
@@ -582,6 +638,13 @@ class ScraperWebService:
         }
         with self._lock:
             self.jobs[job_id] = job
+            self._persist_job_unlocked(job_id)
+
+        if self.sync_jobs:
+            # Di lingkungan serverless (Vercel), jalankan langsung dalam invocation aktif
+            # agar proses tidak dihentikan saat HTTP response selesai.
+            self._run_scrape_job(job_id, payload)
+            return self.get_job(job_id) or dict(job)
 
         thread = threading.Thread(
             target=self._run_scrape_job,
@@ -594,7 +657,16 @@ class ScraperWebService:
     def get_job(self, job_id: str) -> dict[str, Any] | None:
         with self._lock:
             job = self.jobs.get(job_id)
-            return dict(job) if job else None
+            if job:
+                return dict(job)
+        if _SAFE_PREFIX_RE.fullmatch(job_id):
+            job_file = self.jobs_dir / f"{job_id}.json"
+            if job_file.exists():
+                try:
+                    return json.loads(job_file.read_text(encoding="utf-8"))
+                except Exception:
+                    return None
+        return None
 
     def _append_job_log(self, job_id: str, message: str) -> None:
         ts = dt.datetime.now().strftime("%H:%M:%S")
@@ -603,11 +675,13 @@ class ScraperWebService:
                 self.jobs[job_id]["logs"].append(f"[{ts}] {message}")
                 if len(self.jobs[job_id]["logs"]) > 200:
                     self.jobs[job_id]["logs"] = self.jobs[job_id]["logs"][-200:]
+                self._persist_job_unlocked(job_id)
 
     def _update_job(self, job_id: str, **kwargs: Any) -> None:
         with self._lock:
             if job_id in self.jobs:
                 self.jobs[job_id].update(kwargs)
+                self._persist_job_unlocked(job_id)
 
     def _run_scrape_job(self, job_id: str, payload: dict[str, Any]) -> None:
         try:
@@ -657,9 +731,15 @@ class ScraperWebService:
             existing_rows: list[dict[str, str]] = []
             resolved_ref_type = ""
             if ref_mode != "none" and ref_source:
-                # Resolve relative path terhadap folder proyek
+                # Resolve relative path terhadap folder runtime/proyek (termasuk sqlite:///data/...)
                 resolved_source = ref_source
-                if not ref_source.lower().startswith(
+                if ref_source.lower().startswith("sqlite:///"):
+                    rel_db = ref_source[len("sqlite:///") :]
+                    if not Path(rel_db).is_absolute():
+                        cand_db = (self.data_dir.parent / rel_db).resolve()
+                        if cand_db.exists():
+                            resolved_source = f"sqlite:///{cand_db}"
+                elif not ref_source.lower().startswith(
                     ("http://", "https://", "sqlite://", "mysql", "postgres")
                 ) and "," not in ref_source:
                     p_check = Path(ref_source)

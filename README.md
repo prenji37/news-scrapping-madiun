@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Web Scraper Berita Madiun — Operasional Berkelanjutan (2024 s.d. 2026+)
 
 Proyek web scraper berita wilayah **Kota dan Kabupaten Madiun** berbasis **Google News RSS** yang dirancang untuk **operasional berkelanjutan mulai September 2024 hingga 2026 (dan bulan-bulan berikutnya)** dengan fitur otomatis:
@@ -245,3 +246,6 @@ Sistem mengenali berbagai variasi nama header (`URL berita`/`link`, `Judul Berit
 - **Integrasikan hasil scraping dari file/scraper lain**: `--scraped-input "data/hasil_scraper_lain.csv"`
 - **Anggap semua baris di `--ref` pasti `TRUE`**: `--ref-all-uploaded`
 - **Jalankan pengujian otomatis**: `python -m unittest discover -s tests -v`
+=======
+# news-scrapping-madiun
+>>>>>>> d21939d379df6bb759d63e07c195eb9fc53309e7
