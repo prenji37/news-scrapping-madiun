@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-# Web Scraper Berita Madiun — Operasional Berkelanjutan (2024 s.d. 2026+)
+# Web Scraper Berita Madiun untuk Operasional Berkelanjutan (2024 s.d. 2026+)
 
 Proyek web scraper berita wilayah **Kota dan Kabupaten Madiun** berbasis **Google News RSS** yang dirancang untuk **operasional berkelanjutan mulai September 2024 hingga 2026 (dan bulan-bulan berikutnya)** dengan fitur otomatis:
 
