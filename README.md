@@ -2,7 +2,7 @@
 
 Proyek web scraper berita wilayah **Kota dan Kabupaten Madiun** berbasis **Google News RSS** yang dirancang untuk **operasional berkelanjutan mulai September 2024 hingga 2026 (dan bulan-bulan berikutnya)** dengan fitur otomatis:
 
-1. Membandingkan hasil scraping dengan seluruh data yang sudah pernah diupload sebelumnya (bukan hanya September 2024 — mendukung arsip gabungan lintas bulan/tahun 2024–2026+).
+1. Membandingkan hasil scraping dengan seluruh data yang sudah pernah diupload sebelumnya (bukan hanya September 2024 dalam mendukung arsip gabungan lintas bulan/tahun 2024–2026+).
 2. Melakukan pencocokan multikolom (`URL berita`, `judul berita`, `tanggal publikasi`, `sumber/media`, `kategori`, `sub kategori`).
 3. Mengisi **Kolom 6 (`status_upload`)** secara ketat hanya dengan **`TRUE`** (sudah diupload) atau **`FALSE`** (belum diupload).
 4. Memvalidasi dan memperbaiki **`kategori`** & **`sub_kategori`** data lama maupun data baru ke **17 kategori resmi Lapangan Usaha (PDRB/KBLI)** berdasarkan isi `judul`, `ringkasan`, dan `isi_berita`.
@@ -79,9 +79,9 @@ Kolom 1 s.d. 9 selalu mengikuti urutan baku agar **Kolom 6 (Kolom F di Excel)** 
 > Kolom tambahan dari data lama (jika ada) dipertahankan **setelah kolom 9** agar tidak ada data lama yang hilang.
 >
 > File Excel (`.xlsx`) memiliki **3 worksheet**:
-> 1. `Data_Berita` — Tabel utama dengan *Data Validation* pada Kolom F (`TRUE`/`FALSE`), *auto-filter*, *hyperlink*, dan warna indikator.
-> 2. `Laporan_Ringkasan` — Ringkasan metrik jumlah data, distribusi 17 kategori, serta **Rekap Berkelanjutan per Bulan (`YYYY-MM`)**.
-> 3. `Log_Perubahan_Kategori` — Jejak audit seluruh baris data lama yang kategori/sub-kategorinya diperbarui (`lama` -> `baru`).
+> 1. `Data_Berita` Tabel utama dengan *Data Validation* pada Kolom F (`TRUE`/`FALSE`), *auto-filter*, *hyperlink*, dan warna indikator.
+> 2. `Laporan_Ringkasan` Ringkasan metrik jumlah data, distribusi 17 kategori, serta **Rekap Berkelanjutan per Bulan (`YYYY-MM`)**.
+> 3. `Log_Perubahan_Kategori` Jejak audit seluruh baris data lama yang kategori/sub-kategorinya diperbarui (`lama` -> `baru`).
 
 ---
 
@@ -197,15 +197,15 @@ Sistem mengenali berbagai variasi nama header (`URL berita`/`link`, `Judul Berit
 
 ### 3. Melalui Google Sheets
 
-#### Cara A — Link Publik / *Anyone with the link (Viewer)* (Tanpa API Key)
+#### Cara A - Link Publik / *Anyone with the link (Viewer)* (Tanpa API Key)
 1. Buka Google Sheets arsip data Anda -> klik **Bagikan (Share)**.
-2. Ubah akses umum menjadi **"Siapa saja yang memiliki link — Pengakses lihat saja (Viewer)"**.
+2. Ubah akses umum menjadi **"Siapa saja yang memiliki link - Pengakses lihat saja (Viewer)"**.
 3. Jalankan dengan URL Google Sheets tersebut:
    ```powershell
    python main.py --ref "https://docs.google.com/spreadsheets/d/SPREADSHEET_ID_ANDA/edit#gid=0"
    ```
 
-#### Cara B — Google Sheets Privat & Sinkronisasi Tulis Balik (`gspread`)
+#### Cara B - Google Sheets Privat & Sinkronisasi Tulis Balik (`gspread`)
 1. Aktifkan **Google Sheets API** dan **Google Drive API** di Google Cloud Console.
 2. Buat **Service Account** -> unduh kunci JSON (mis. `credentials/service_account.json`).
 3. Pasang paket: `pip install gspread google-auth`.
